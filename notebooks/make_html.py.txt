@@ -1,0 +1,25 @@
+import nbformat
+from nbconvert import HTMLExporter
+import plotly.io as pio
+import plotly.offline as pyo
+
+# 1. Force Plotly to save as static PNG images
+pio.renderers.default = "png"
+
+# 2. Load the notebook
+notebook_filename = "Football Player Market Value Analysis.ipynb"
+with open(notebook_filename, 'r', encoding='utf-8') as f:
+    nb = nbformat.read(f, as_version=4)
+
+# 3. Configure the HTML exporter
+html_exporter = HTMLExporter()
+html_exporter.template_name = 'classic'
+
+# 4. Convert and save!
+(body, resources) = html_exporter.from_notebook_node(nb)
+
+output_filename = "Football Player Market Value Analysis.html"
+with open(output_filename, 'w', encoding='utf-8') as f:
+    f.write(body)
+
+print(f"✅ Success! Open {output_filename} in your browser.")
